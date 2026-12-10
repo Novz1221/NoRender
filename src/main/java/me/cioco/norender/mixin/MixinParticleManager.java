@@ -28,7 +28,7 @@ public class MixinParticleManager {
         if (NoRenderCfg.noCampfireSmoke && (type == ParticleTypes.CAMPFIRE_COSY_SMOKE || type == ParticleTypes.CAMPFIRE_SIGNAL_SMOKE)) cir.setReturnValue(null);
         if (NoRenderCfg.noHeartParticles && type == ParticleTypes.HEART) cir.setReturnValue(null);
         if (NoRenderCfg.noBlockBreakParticles && type == ParticleTypes.BLOCK) cir.setReturnValue(null);
-        if (NoRenderCfg.noEatParticles && (type == ParticleTypes.ITEM || type == ParticleTypes.ITEM_SLIME || type == ParticleTypes.ITEM_COBWEB || type == ParticleTypes.ITEM_SNOWBALL)) cir.setReturnValue(null);
+        if (NoRenderCfg.noEatParticles && (type == ParticleTypes.ITEM || type == ParticleTypes.ITEM_SLIME || type == ParticleTypes.ITEM_COBWEB)) { cir.setReturnValue(null); return; }
         if (NoRenderCfg.noTotemParticles && type == ParticleTypes.TOTEM_OF_UNDYING) cir.setReturnValue(null);
         if (NoRenderCfg.noPotionParticles && (type == ParticleTypes.ENTITY_EFFECT || type == ParticleTypes.INSTANT_EFFECT || type == ParticleTypes.EFFECT)) cir.setReturnValue(null);
         if (NoRenderCfg.noDamageParticles && type == ParticleTypes.DAMAGE_INDICATOR) cir.setReturnValue(null);
@@ -108,6 +108,5 @@ public class MixinParticleManager {
         if (NoRenderCfg.noOminousItemSpawn && type == ParticleTypes.OMINOUS_SPAWNING) cir.setReturnValue(null);
         if (NoRenderCfg.noItemSlime && type == ParticleTypes.ITEM_SLIME) cir.setReturnValue(null);
         if (NoRenderCfg.noItemCobweb && type == ParticleTypes.ITEM_COBWEB) cir.setReturnValue(null);
-        if (NoRenderCfg.noItemSnowball && type == ParticleTypes.ITEM_SNOWBALL) cir.setReturnValue(null);
     }
 }

@@ -105,11 +105,12 @@ public class NoRenderGui extends Screen {
 
     private void syncWidgetPositions() {
         for (WidgetEntry entry : widgetEntries) {
-            entry.widget().setX(entry.originalX());
+            AbstractWidget widget = entry.widget();
+            widget.setX(entry.originalX());
             int newY = entry.originalY() - scrollOffset;
-            entry.widget().setY(newY);
-            entry.widget().visible = true;
-            entry.widget().active = newY >= SCROLL_TOP && newY < height - 40;
+            widget.setY(newY);
+            widget.setVisible(true);
+            widget.active = newY >= SCROLL_TOP && newY < height - 40;
         }
     }
 
@@ -126,18 +127,19 @@ public class NoRenderGui extends Screen {
             boolean useLeft = true;
 
             for (WidgetEntry entry : widgetEntries) {
-                String label = entry.widget().getMessage().getString().toLowerCase();
+                AbstractWidget widget = entry.widget();
+                String label = widget.getMessage().getString().toLowerCase();
                 if (label.contains(searchQuery)) {
-                    entry.widget().visible = true;
-                    entry.widget().setX(useLeft ? leftCol : rightCol);
+                    widget.setVisible(true);
+                    widget.setX(useLeft ? leftCol : rightCol);
                     int newY = y - scrollOffset;
-                    entry.widget().setY(newY);
-                    entry.widget().active = newY >= SCROLL_TOP && newY < height - 40;
+                    widget.setY(newY);
+                    widget.active = newY >= SCROLL_TOP && newY < height - 40;
                     if (!useLeft) y += SPACING_Y;
                     useLeft = !useLeft;
                 } else {
-                    entry.widget().visible = false;
-                    entry.widget().active = false;
+                    widget.setVisible(false);
+                    widget.active = false;
                 }
             }
             if (!useLeft) y += SPACING_Y;
@@ -147,7 +149,9 @@ public class NoRenderGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor ctx) {
+        super.extractRenderState(ctx);
+
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
 
         int cx = width / 2;
@@ -189,16 +193,16 @@ public class NoRenderGui extends Screen {
 
         for (WidgetEntry entry : widgetEntries) {
             AbstractWidget btn = entry.widget();
-            if (!btn.visible) continue;
+            if (!btn.isVisible()) continue;
             if (btn.getY() + btn.getHeight() > SCROLL_TOP && btn.getY() < height - 40) {
-                btn.extractRenderState(ctx, mouseX, mouseY, delta);
+                btn.extractRenderState(ctx);
             }
         }
 
         ctx.disableScissor();
 
         if (!searchQuery.isEmpty()) {
-            boolean anyVisible = widgetEntries.stream().anyMatch(e -> e.widget().visible);
+            boolean anyVisible = widgetEntries.stream().anyMatch(e -> e.widget().isVisible());
             if (!anyVisible) {
                 ctx.centeredText(font,
                         Component.literal("§cNo results for \"" + searchQuery + "\""),
@@ -206,8 +210,8 @@ public class NoRenderGui extends Screen {
             }
         }
 
-        searchField.extractRenderState(ctx, mouseX, mouseY, delta);
-        doneButton.extractRenderState(ctx, mouseX, mouseY, delta);
+        searchField.extractRenderState(ctx);
+        doneButton.extractRenderState(ctx);
         drawScrollBar(ctx);
     }
 
@@ -219,10 +223,11 @@ public class NoRenderGui extends Screen {
             int diff = oldOffset - scrollOffset;
             if (diff != 0) {
                 for (WidgetEntry entry : widgetEntries) {
-                    if (entry.widget().visible) {
-                        int newY = entry.widget().getY() + diff;
-                        entry.widget().setY(newY);
-                        entry.widget().active = newY >= SCROLL_TOP && newY < height - 40;
+                    AbstractWidget widget = entry.widget();
+                    if (widget.isVisible()) {
+                        int newY = widget.getY() + diff;
+                        widget.setY(newY);
+                        widget.active = newY >= SCROLL_TOP && newY < height - 40;
                     }
                 }
             }

@@ -22,6 +22,7 @@
     "MixinNoFog",
     "MixinNoGrassFlowers",
     "MixinParticleManager",
+    "MixinPlayerTabOverlay",
     "MixinPowderedSnowFogEnvironment",
     "MixinWaterFogEnvironment",
     "MixinWeatherEffectRenderer",

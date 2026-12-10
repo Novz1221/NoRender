@@ -40,19 +40,19 @@ public class MixinInGameHud {
     }
 
     @Inject(method = "extractScoreboardSidebar", at = @At("HEAD"), cancellable = true)
-    private void onRenderScoreboardSidebar(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void onRenderScoreboardSidebar(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!NoRenderUtil.isGameReady()) return;
         if (NoRenderCfg.noScoreboard) ci.cancel();
     }
 
     @Inject(method = "extractBossOverlay", at = @At("HEAD"), cancellable = true)
-    private void handleBossBarRender(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void handleBossBarRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!NoRenderUtil.isGameReady()) return;
         if (NoRenderCfg.noBossBar) ci.cancel();
     }
 
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    private void handleStatusEffectRender(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+    private void handleStatusEffectRender(GuiGraphicsExtractor graphics, CallbackInfo ci) {
         if (!NoRenderUtil.isGameReady()) return;
         if (NoRenderCfg.noPotionIcons || NoRenderCfg.noOmenEffect) ci.cancel();
     }
