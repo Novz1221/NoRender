@@ -10,7 +10,7 @@ public final class NoRenderUtil {
 
     public static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        ready = mc.gui.overlay() == null && mc.player != null && mc.level != null;
+        ready = mc.overlay == null && mc.player != null && mc.level != null;
     }
 
     public static boolean isGameReady() {

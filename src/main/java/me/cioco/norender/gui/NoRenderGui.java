@@ -2,7 +2,7 @@ package me.cioco.norender.gui;
 
 import me.cioco.norender.config.NoRenderCfg;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -96,7 +96,7 @@ public class NoRenderGui extends Screen {
 
         doneButton = Button.builder(
                 Component.literal("SAVE & EXIT").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD),
-                _ -> this.onClose()
+                b -> this.onClose()
         ).bounds(centerX - 100, height - 30, 200, 20).build();
         addRenderableWidget(doneButton);
 
@@ -149,8 +149,8 @@ public class NoRenderGui extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor ctx) {
-        super.extractRenderState(ctx);
+    public void render(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
+        super.render(ctx, mouseX, mouseY, delta);
 
         ctx.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
 
@@ -158,7 +158,7 @@ public class NoRenderGui extends Screen {
         int panelW = 325;
         int panelX = cx - (panelW / 2);
 
-        ctx.centeredText(font,
+        ctx.drawCenteredString(font,
                 Component.literal("NoRender").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD, ChatFormatting.UNDERLINE),
                 cx, 15, 0xFFFFFFFF);
 
@@ -188,14 +188,14 @@ public class NoRenderGui extends Screen {
             y += (SPACING_Y * 6) + SECTION_MARGIN;
             renderSectionGroup(ctx, panelX, y, panelW, 2, "Misc");
         } else {
-            ctx.text(font, Component.literal("§7Results for: §b\"" + searchQuery + "\""), panelX, 68, 0xFFFFFF);
+            ctx.drawString(font, Component.literal("§7Results for: §b\"" + searchQuery + "\""), panelX, 68, 0xFFFFFF);
         }
 
         for (WidgetEntry entry : widgetEntries) {
             AbstractWidget btn = entry.widget();
             if (!btn.isVisible()) continue;
             if (btn.getY() + btn.getHeight() > SCROLL_TOP && btn.getY() < height - 40) {
-                btn.extractRenderState(ctx);
+                btn.render(ctx, mouseX, mouseY, delta);
             }
         }
 
@@ -204,14 +204,14 @@ public class NoRenderGui extends Screen {
         if (!searchQuery.isEmpty()) {
             boolean anyVisible = widgetEntries.stream().anyMatch(e -> e.widget().isVisible());
             if (!anyVisible) {
-                ctx.centeredText(font,
+                ctx.drawCenteredString(font,
                         Component.literal("§cNo results for \"" + searchQuery + "\""),
                         cx, height / 2, 0xFFFFFFFF);
             }
         }
 
-        searchField.extractRenderState(ctx);
-        doneButton.extractRenderState(ctx);
+        searchField.render(ctx, mouseX, mouseY, delta);
+        doneButton.render(ctx, mouseX, mouseY, delta);
         drawScrollBar(ctx);
     }
 
@@ -246,24 +246,24 @@ public class NoRenderGui extends Screen {
         addRenderableWidget(btn);
     }
 
-    private void renderSectionGroup(GuiGraphicsExtractor ctx, int x, int y, int w, int buttonRows, String title) {
+    private void renderSectionGroup(GuiGraphics ctx, int x, int y, int w, int buttonRows, String title) {
         int headerHeight = 25;
         int contentH = (buttonRows * SPACING_Y) + 10;
 
         drawStyledPanel(ctx, x, y - 20, w, contentH + headerHeight);
 
-        ctx.text(font, "§b§l» §f" + title, x + 8, y - 12, 0xFFFFFFFF);
+        ctx.drawString(font, "§b§l» §f" + title, x + 8, y - 12, 0xFFFFFFFF);
 
         ctx.fill(x + 5, y + 2, x + w - 5, y + 3, 0x8000FFFF);
     }
 
-    private void drawStyledPanel(GuiGraphicsExtractor ctx, int x, int y, int width, int height) {
+    private void drawStyledPanel(GuiGraphics ctx, int x, int y, int width, int height) {
         ctx.fill(x, y, x + width, y + height, 0x90000000);
         ctx.fill(x, y, x + 2, y + height, 0xFF00FFFF);
         ctx.fill(x + width - 2, y, x + width, y + height, 0xFF00FFFF);
     }
 
-    private void drawScrollBar(GuiGraphicsExtractor ctx) {
+    private void drawScrollBar(GuiGraphics ctx) {
         if (maxScroll <= 0) return;
         int trackHeight = height - 80;
         int barHeight = Math.max(20, (trackHeight * trackHeight) / Math.max(1, contentHeight));
@@ -280,7 +280,7 @@ public class NoRenderGui extends Screen {
     @Override
     public void onClose() {
         NoRenderCfg.saveConfiguration();
-        minecraft.setScreenAndShow(parent);
+        minecraft.setScreen(parent);
     }
 
     private void addOverlayButtons(int left, int right, int y) {
@@ -310,7 +310,7 @@ public class NoRenderGui extends Screen {
         add(left, y + SPACING_Y * 5, "Glow", "Hide entity outlines", NoRenderCfg.noGlow, v -> NoRenderCfg.noGlow = v);
         add(right, y + SPACING_Y * 5, "Grass & Flowers", "Hide grass and flowers", NoRenderCfg.noGrassAndFlowers, v -> {
             NoRenderCfg.noGrassAndFlowers = v;
-            minecraft.levelExtractor.allChanged();
+            minecraft.levelRenderer.allChanged();
         });
     }
 

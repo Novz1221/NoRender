@@ -6,19 +6,12 @@ import me.cioco.norender.gui.NoRenderGui;
 import me.cioco.norender.util.NoRenderUtil;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.resources.Identifier;
 
 public class Main implements ClientModInitializer {
 
-    public static final KeyMapping.Category CATEGORY_NORENDER =
-            KeyMapping.Category.register(
-                    Identifier.fromNamespaceAndPath(
-                            "norender",
-                            "key_category"
-                    )
-            );
+    public static final String CATEGORY_NORENDER = "key.categories.norender";
 
     public static KeyMapping guiKeyBinding;
 
@@ -26,27 +19,21 @@ public class Main implements ClientModInitializer {
     public void onInitializeClient() {
         NoRenderCfg.loadConfiguration();
 
-        guiKeyBinding = KeyMappingHelper.registerKeyMapping(
+        guiKeyBinding = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping(
                         "key.norender.open_gui",
-                        InputConstants.Type.KEYBOARD,
                         InputConstants.KEY_J,
                         CATEGORY_NORENDER
                 )
         );
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-
             NoRenderUtil.tick();
-
             if (!NoRenderUtil.isGameReady()) {
                 return;
             }
-
-            if (guiKeyBinding != null && guiKeyBinding.consumeClick()) {
-                client.setScreenAndShow(
-                        new NoRenderGui(client.gui.screen())
-                );
+            while (guiKeyBinding != null && guiKeyBinding.consumeClick()) {
+                client.setScreen(new NoRenderGui(client.screen));
             }
         });
     }
