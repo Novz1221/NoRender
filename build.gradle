@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -11,13 +11,20 @@ repositories {
         name "caffeinemcRepositoryReleases"
         url "https://maven.caffeinemc.net/releases"
     }
+    // Sodium 1.21.4 is published on Modrinth's maven.
+    maven {
+        name "Modrinth"
+        url "https://api.modrinth.com/maven"
+    }
 }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation("net.caffeinemc:sodium-fabric:0.9.4+mc26.4")
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    // Optional at runtime: the Sodium mixins are enabled by the mixin plugin only when Sodium is loaded.
+    modImplementation "maven.modrinth:sodium:${project.sodium_version}"
 }
 
 processResources {
@@ -33,7 +40,7 @@ processResources {
     }
 }
 
-def targetJavaVersion = 25
+def targetJavaVersion = 21
 tasks.withType(JavaCompile).configureEach {
     // ensure that the encoding is set to UTF-8, no matter what the system default is
     // this fixes some edge cases with special characters not displaying correctly
