@@ -2,6 +2,7 @@ package me.cioco.norender.mixin;
 
 import me.cioco.norender.config.NoRenderCfg;
 import me.cioco.norender.util.NoRenderUtil;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.core.particles.ParticleOptions;
@@ -14,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(ParticleEngine.class)
 public class MixinParticleManager {
 
-    @Inject(method = "createParticle(Lnet/minecraft/core/particles/ParticleOptions;DDDDDD)Lnet/minecraft/client/particle/Particle;", at = @At("HEAD"), cancellable = true)
-    private void onAddParticle(ParticleOptions options, double x, double y, double z, double xa, double ya, double za, CallbackInfoReturnable<Particle> cir) {
+    @Inject(method = "createParticle(Lnet/minecraft/core/particles/ParticleOptions;Lnet/minecraft/client/multiplayer/ClientLevel;DDDDDD)Lnet/minecraft/client/particle/Particle;", at = @At("HEAD"), cancellable = true)
+    private void onAddParticle(ParticleOptions options, ClientLevel level, double x, double y, double z, double xa, double ya, double za, CallbackInfoReturnable<Particle> cir) {
         if (!NoRenderUtil.isGameReady()) return;
 
         var type = options.getType();
