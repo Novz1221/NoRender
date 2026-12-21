@@ -109,7 +109,7 @@ public class NoRenderGui extends Screen {
             widget.setX(entry.originalX());
             int newY = entry.originalY() - scrollOffset;
             widget.setY(newY);
-            widget.setVisible(true);
+            widget.visible = true;
             widget.active = newY >= SCROLL_TOP && newY < height - 40;
         }
     }
@@ -130,7 +130,7 @@ public class NoRenderGui extends Screen {
                 AbstractWidget widget = entry.widget();
                 String label = widget.getMessage().getString().toLowerCase();
                 if (label.contains(searchQuery)) {
-                    widget.setVisible(true);
+                    widget.visible = true;
                     widget.setX(useLeft ? leftCol : rightCol);
                     int newY = y - scrollOffset;
                     widget.setY(newY);
@@ -138,7 +138,7 @@ public class NoRenderGui extends Screen {
                     if (!useLeft) y += SPACING_Y;
                     useLeft = !useLeft;
                 } else {
-                    widget.setVisible(false);
+                    widget.visible = false;
                     widget.active = false;
                 }
             }
@@ -193,7 +193,7 @@ public class NoRenderGui extends Screen {
 
         for (WidgetEntry entry : widgetEntries) {
             AbstractWidget btn = entry.widget();
-            if (!btn.isVisible()) continue;
+            if (!btn.visible) continue;
             if (btn.getY() + btn.getHeight() > SCROLL_TOP && btn.getY() < height - 40) {
                 btn.render(ctx, mouseX, mouseY, delta);
             }
@@ -202,7 +202,7 @@ public class NoRenderGui extends Screen {
         ctx.disableScissor();
 
         if (!searchQuery.isEmpty()) {
-            boolean anyVisible = widgetEntries.stream().anyMatch(e -> e.widget().isVisible());
+            boolean anyVisible = widgetEntries.stream().anyMatch(e -> e.widget().visible);
             if (!anyVisible) {
                 ctx.drawCenteredString(font,
                         Component.literal("§cNo results for \"" + searchQuery + "\""),
@@ -224,7 +224,7 @@ public class NoRenderGui extends Screen {
             if (diff != 0) {
                 for (WidgetEntry entry : widgetEntries) {
                     AbstractWidget widget = entry.widget();
-                    if (widget.isVisible()) {
+                    if (widget.visible) {
                         int newY = widget.getY() + diff;
                         widget.setY(newY);
                         widget.active = newY >= SCROLL_TOP && newY < height - 40;
