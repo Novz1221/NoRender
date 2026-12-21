@@ -28,11 +28,7 @@
     }
   },
   "mixins": [
-    "norender.mixins.json",
-    {
-      "config": "norender.sodium.mixins.json",
-      "environment": "client"
-    }
+    "norender.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",

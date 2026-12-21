@@ -23,8 +23,6 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    // Optional at runtime: the Sodium mixins are enabled by the mixin plugin only when Sodium is loaded.
-    modImplementation "maven.modrinth:sodium:${project.sodium_version}"
 }
 
 processResources {
